@@ -52,4 +52,23 @@ case $1 in
 esac
 ```
 
-The above assumes `/usr/local/` but it can be easily changed to the directory of your choosing.
+To use it for your own purposes do the following:
+
+ * replace the string `coyote` in the script with your program name,
+ * replace /usr/local/coyote/pid with the folder where you’ll be running your program,
+ * replace “nohup java -jar /usr/local/coyote/coyote_server.jar” with the path to your own program
+
+
+Now save the file to “yourprogramname.sh” (for my purpose coyote) and copy it to the daemon folder (run the code below).
+```
+sudo mv coyote.sh /etc/init.d/coyote
+sudo chmod +x /etc/init.d/coyote
+sudo update-rc.d coyote defaults
+```
+Your Java daemon is now set to start everytime your turn your PC on. You can easily stop it by typing this in the terminal (replace `coyote` with your own program):
+```
+sudo /etc/init.d/coyote stop
+```
+
+You should get a message that `Coyote is not running ...`.
+
