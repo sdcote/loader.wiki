@@ -1,4 +1,4 @@
-A Thread Job is unit of work designed to be run in a [[ThreadPool]] of worker threads.
+A Thread Job is unit of work designed to be run in a [[ThreadPool]] of worker threads although it can be used in any situation requiring a `Runnable` class.
 
 This class can be specialized to handle a variety of jobs, but is designed to handle objects that implement the `java.lang.Runnable` interface. In general, if the (Runnable) class needs to run in a multi-threaded environment, this class defines several utility methods to make life easier.
 
