@@ -12,7 +12,7 @@ Sub classes must not spend too long in their `doWork()` methods and must be able
 A ThreadJob has a rather simple life cycle.
 
 ### Initialize
-Immediately upon being run the `initialize` method is called. If the sub-class wants to be initialized at the same time this method can be safely over-ridden.
+Immediately upon being run, the `initialize` method is called. If the sub-class wants to be initialized at the same time this method can be safely over-ridden.
 
 ### doWork
 Once the `initialize()` method returns, the `ThreadJob` enters a loop checking the "shutdown" state of the job. While the job is not in a shutdown state, the `doWork()` method is called and the sub-class can perform its logic.
@@ -21,17 +21,17 @@ As mentioned previously, this is a re-entrant method and the sub-class should no
 
 ### Parking
 
-After the `doWork()` method returns, the thread yields and then "parks' itself for a short time. This is either a timed `wait()` call or a more CPU intensive sleep depending on the setting of certain flags in the `ThreadJob`. The default is to use the `wait()` method.
+After the `doWork()` method returns, the thread yields and then "parks' itself for a short time. This is either a timed `wait()` call or a more CPU intensive `sleep()` depending on the setting of certain flags in the `ThreadJob`. The default is to use the `wait()` method.
 
 After parking for a short time (controlled by setting the `Idle Wait Time` attribute), the job returns to the main run loop where the `shutdown` flag is checked and the `doWork()` method is called again.
 
 ### Terminate
 
-When the shutdown loop is terminated (by calling `shutdown()`) the `terminate()` method is called. If the sub-class desires to be terminated, this method should be over-ridden.
+When the shutdown loop is terminated (by calling `shutdown()`), the `terminate()` method is called. If the sub-class desires to be perform any termination logic, this method should be over-ridden.
 
 # Restart
 
-The `ThreadJob` support the ability to be restarted. This is because the run loop is actually enclosed in a restart loop. After the `terminate()` method is called, the state of the restart flag is check and if true, the `initialize()` method is called again and the `doWork()` method is continually called (after parking for a short time) until the `shutdown()` method is called again.
+The `ThreadJob` supports the ability to be restarted. This is possible as the run loop is actually enclosed in a "restart" loop. After the `terminate()` method is called, the state of the restart flag is checked and if true, the `initialize()` method is called again and the main run loop is re-entered with the `doWork()` being called continually (after parking for a short time) until the `shutdown()` method is called again.
 
 A `ThreadJob` can be restarted by calling its `restart()` method. This will set both the restart and shutdown flags to `true`, interrupts the current thread, and signals all other threads currently blocking to resume so the main `run()` loop can shutdown, terminate and proceed through the restart loop.
 
