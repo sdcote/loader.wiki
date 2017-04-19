@@ -72,3 +72,7 @@ sudo /etc/init.d/coyote stop
 
 You should get a message that `Coyote is not running ...`.
 
+# Linux Standard Base (LSB)
+The above script is almost a LSB-compliant init script; it contains a dependency header but does not contains a `force-reload` action.
+
+Refer to [installing](http://refspecs.linuxfoundation.org/LSB_3.1.0/LSB-Core-generic/LSB-Core-generic/initsrcinstrm.html) init.d scripts with LSB for more information on installing the above script with LSB.
